@@ -37,4 +37,4 @@ As of 2024 the project supports the following features:
 * Configuration
 
 - [Installation Guide](/Installation.md)
-- [The Paper](paper/DesignAndDevelopmentOfAMultiPurposedSmartwatch−UmutCanSevdi.pdf)
+- [The Paper](https://github.com/umutsevdi/smartwatch/blob/master/docs/DesignAndDevelopmentOfAMultiPurposedSmartwatch%E2%88%92UmutCanSevdi.pdf)
