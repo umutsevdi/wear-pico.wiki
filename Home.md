@@ -1,9 +1,6 @@
-Welcome to the smartwatch wiki!
+Welcome to the WearPico wiki!
 
-# Introduction
-The smartwatch project is a free and open software under the GPL License.
-
-## The Goal
+# The Goal
 The aim of this project is the design and development of a smartwatch
 with integrated functionalities such as touchscreen control, Bluetooth connectivity,
 multimedia control, notifications, call status monitoring, clock features, stopwatch,
@@ -12,8 +9,8 @@ microcontroller in the C programming language without using any operating system
 A mobile application for Android devices was also created to communicate with the
 smartwatch and control various features.
 
-## The Scope
-The smartwatch is designed as an
+# The Scope
+The WearPico is designed as an
 embedded system without a full-fledged operating system. In addition to basic clock
 functions such as time, alarm, and stopwatch, the smartwatch will have features such
 as receiving notifications, handling calls, and controlling the media player on the
@@ -36,5 +33,9 @@ As of 2024 the project supports the following features:
 * Notepad
 * Configuration
 
+
+# Wiki
+The WearPico project is a free and open software under the GPL License.
+
 - [Installation Guide](/Installation.md)
-- [The Paper](https://github.com/umutsevdi/smartwatch/blob/master/docs/DesignAndDevelopmentOfAMultiPurposedSmartwatch%E2%88%92UmutCanSevdi.pdf)
+- [The Paper](https://github.com/umutsevdi/wear-pico/blob/master/docs/DesignAndDevelopmentOfAMultiPurposedSmartwatch%E2%88%92UmutCanSevdi.pdf)
