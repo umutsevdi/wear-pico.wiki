@@ -1,0 +1,1 @@
+<p align="center"><a href="https://github.com/umutsevdi/wear-pico/blob/master/Paper.pdf"><strong>» Read the paper</strong></a></p>
