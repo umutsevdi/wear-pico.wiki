@@ -194,6 +194,22 @@ is responsible for writing a field at a time, ensuring exclusive access to preve
 **Note**: While no hard lock mechanism prevents the race condition, no instance of access may
 cause such a condition.
 
+
+The State is a singleton struct that serves as a container for consolidating diverse data about the smartwatch's State and functionalities.
+
+* It holds a DateTime type that describes the current date and time. `__dt_timer` is used to count using Pico's timer module. Flags such as `show_sec` and `is_connected` to manage display preferences and connectivity status. `__last_connected` tracks the last time a packet is received via Bluetooth. The pop-up and `__popup_req` enable the handling of user interface elements.
+
+* The dev sub-structure includes a GPIO pin stack for robust operation, temperature, accelerometer and gyroscope data. `__step_timer` facilitates step tracking.
+
+* Alarms are managed through an array (list) within the `alarms` sub-structure, with `len` denoting the number of alarms present.
+
+* Similarly reminder events are also stored as an array under the `reminder` sub-structure.
+
+* A Chrono sub-structure handles chronometer functionality, while the media sub-structure manages media playback details, including the current song, artist, and playback status.
+
+* Lastly, a global step count (step) overviews the user's physical activity.
+<p align="center"><img width="100%" src="img/diagram/structure.png"></p>
+
 ## The User Interface
 The user interface starts by running the `apps_init(void)` function. This function initialises
 a Display struct instance.
