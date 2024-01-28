@@ -37,5 +37,6 @@ As of 2024 the project supports the following features:
 # Wiki
 The WearPico project is a free and open software under the GPL License.
 
+- [Applications Overview](/Applications.md)
 - [Installation Guide](/Installation.md)
 - [The Paper](https://github.com/umutsevdi/wear-pico/blob/master/docs/DesignAndDevelopmentOfAMultiPurposedSmartwatch%E2%88%92UmutCanSevdi.pdf)
