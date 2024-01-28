@@ -8,7 +8,7 @@ The project provides the latest builds at the
 mv build/src/wear-pico.uf2 /path/to/pico-driver
 ```
 
-# Docker-Based Installation(Easy)
+# Compilation With Docker
 
 * Clone this repository. And run `submodule update`. This will install
 the Pico SDK. If the pico-SDK is installed, you can update the `docker-compose`
@@ -41,7 +41,7 @@ exit
 mv build/src/wear-pico.uf2 /path/to/pico-driver
 ```
 
-# Source Based Installation
+# Source Compilation
 * Clone this repository. And run `submodule update`. This will install
 the Pico SDK. If the pico-SDK is installed, you can update the `docker-compose`
 file accordingly. 
