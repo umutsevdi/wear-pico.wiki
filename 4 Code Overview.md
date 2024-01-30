@@ -19,7 +19,7 @@ Images are then converted to JPG or PNG image formats and exported.
 Exported images had to be converted to byte arrays for our C program.
     The Waveshare SDK does not support standard image encodings and accepts only the following RGB formats: RGB444, RGB565 and RGB666.
     After the research, [lvgl.io](https://lvgl.io) was found suitable to convert images to the desired formats.
-    Exported images are then moved under the wp_res directory.
+    Exported images are then moved under the `wp_res` directory.
 ### Storage Limitations
 Originally, each screen was stored individually with a dedicated image for
 each possible scenario. This approach initially accelerated development but caused the project to hit the storage limit earlier than expected.
@@ -54,14 +54,11 @@ and after the RLE encoding algorithm.
 | tray.c              |                 52K |                 52K |
 | watch.c             |               1016K |                4.0K |
 
-**Table 1:** Disk Sizes of the Resources
-
-
 ### Memory Limit
 Raspberry Pi Pico W contains 264KB of memory. The display buffer and 
     its backup buffer take up 112.5KB of memory, which leaves just enough space to encode and decode 
     a single image. Although it might work in theory due to the **memory fragmentation** on the
-    embedded devices, allocating and freeing arbitrary bytes of memory causes _malloc_ to freeze the system altogether.
+    embedded devices, allocating and freeing arbitrary bytes of memory causes `malloc` to freeze the system altogether.
 
 Memory fragmentation is common in computer systems, including embedded devices like the Raspberry
 Pico. It refers to the situation where free memory is scattered in small, non-contiguous blocks,
@@ -92,7 +89,7 @@ optimise their use of resources.
 
 The character is stored in a single image file in the figure . The image contains 
 multiple _sprites_ with constant width and height. The code iterates over the images to quickly 
-wpitch the buffer.
+switch the buffer.
 
 <p align="center"><img width="30%" src="img/software/spritesheet.jpg"></p>
 
@@ -197,7 +194,7 @@ cause such a condition.
 
 The State is a singleton struct that serves as a container for consolidating diverse data about the smartwatch's State and functionalities.
 
-* It holds a DateTime type that describes the current date and time. `__dt_timer` is used to count using Pico's timer module. Flags such as `show_sec` and `is_connected` to manage display preferences and connectivity status. `__last_connected` tracks the last time a packet is received via Bluetooth. The pop-up and `__popup_req` enable the handling of user interface elements.
+* It holds a DateTime type that describes the current date and time. `__dt_timer` is used to count using Pico's timer module. Flags such as `show_sec` and `is_connected` to manage display preferences and connectivity status. `__last_connected` tracks the last time a packet is received via Bluetooth. The `pop_up` and `__popup_req` enable the handling of user interface elements.
 
 * The dev sub-structure includes a GPIO pin stack for robust operation, temperature, accelerometer and gyroscope data. `__step_timer` facilitates step tracking.
 
@@ -329,7 +326,7 @@ applications with the built-in library.
 
 The existing examples of the BtStack found in Github are mostly blocking examples, which are not ideal
 for this project since they rely heavily on interrupts and asynchronous programming.
-#### Introduction of HC-06 
+#### Introduction of HC-06
 HC-06 is a Bluetooth slave module generally used with Arduino
 and the original Raspberry Pi units. Due to the ease of integration, the number of examples made it
 the ideal choice for the project. In addition to that, since the HC-06 is an external module,
@@ -352,7 +349,7 @@ Running the following shell script will assign the name and pin code to the HC-0
 #!/bin/bash
 SERIAL_PORT="/dev/ttyUSB0"
 stty -F $SERIAL_PORT 9600
-echo "AT+NAMEwp Smartwatch" > "$SERIAL_PORT"
+echo "AT+NAMEWearPico Smartwatch" > "$SERIAL_PORT"
 echo "AT+PIN1234" > "$SERIAL_PORT"
 ```
 
@@ -397,8 +394,8 @@ enum bt_fmt_t bt_receive_req()
     return BT_FMT_OK;
 }
 ```
-### Interrupt Handler Version: An interrupt handler version is written to
-solve this overflow issue.
+### Interrupt Handler Version
+An interrupt handler version is written to solve this overflow issue.
 *  Packet and cursor fields are added to the struct. The packet stores a 
 single received packet while the cursor stores the current index.
 ```c
@@ -412,7 +409,7 @@ single received packet while the cursor stores the current index.
         uint cursor;
     } BtFd;
 ```
-* `_is_str_complete_` function checks whether the received data is completed.
+* `is_str_complete` function checks whether the received data is completed.
 When completed, every received data from the  HC-06 ends with `|\r\n\0`.
 Our protocol always ends with the `|` character.
 So, the following function returns true if the string is completed.
@@ -467,7 +464,7 @@ The Smartwatch can receive the following requests:
 ```
 0|Name Surname|
 ```
-* `1 - BT_REQ_CALL_END`: Request declares to stop the phone call pop-up. This request is sent when the phone call is anwpered on the phone.
+* `1 - BT_REQ_CALL_END`: Request declares to stop the phone call pop-up. This request is sent when the phone call is answered on the phone.
 ```
 1|
 ```
@@ -514,7 +511,7 @@ The Smartwatch can send responses.
 ```
 1|
 ```
-* `2 - BT_RESP_CALL_OK`: Anwper the call.
+* `2 - BT_RESP_CALL_OK`: Answer the call.
 ```
 2|
 ```
@@ -522,7 +519,7 @@ The Smartwatch can send responses.
 ```
 3|
 ```
-* `4 - BT_RESP_OSC_PREV`: wpitch to previous song.
+* `4 - BT_RESP_OSC_PREV`: switch to previous song.
 ```
 4|
 ```
