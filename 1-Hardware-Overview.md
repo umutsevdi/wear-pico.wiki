@@ -1,3 +1,4 @@
+# Components
 ## Raspberry Pi Pico W
 A powerful, lightweight and power-efficient
 microcontroller that was built by the Raspberry Pi Foundation.
@@ -78,3 +79,26 @@ project. But they do not have product-specific behaviours.
 * Piezo Buzzer
 * 5mm Yellow LED
 * 10x3 mm Shaftless Vibration Motor
+
+# Connecting the Wires
+
+The updated breadboard design is shown in the Fritzing Scheme. However, the scheme does not contain the Waveshare
+LCD screen, since the Fritzing does not include a model for such display. The Waveshare pin connections are shown in
+the table below.
+
+![SmartWatch Breadboard](https://github.com/umutsevdi/wear-pico/assets/80167990/0c4e4b3c-85c8-4d58-94a9-6acf50cc5340)
+
+Waveshare 1.28 inch LCD GPIO Pin Connections
+| Port Name    | GPIO Pin |
+|-------------|----------|
+| LCD_DC_PIN  | 14       |
+| LCD_CS_PIN  | 9        |
+| LCD_CLK_PIN | 10       |
+| LCD_MOSI_PIN| 11       |
+| LCD_MISO_PIN| 12       |
+| LCD_RST_PIN | 8        |
+| LCD_BL_PIN  | 15       |
+| DEV_SDA_PIN | 6        |
+| DEV_SCL_PIN | 7        |
+| DEV_I2C_INT | 17       |
+| DEV_I2C_RST | 16       |
