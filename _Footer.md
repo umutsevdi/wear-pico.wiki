@@ -10,3 +10,8 @@ Raspberry Pi Pico._
 [umutsevdi/wear-pico](https://github.com/umutsevdi/wear-pico)
 * WearPico App Source Code: 
 [umutsevdi/wear-pico-app](https://github.com/umutsevdi/wear-pico-app)
+
+
+**Sponsored by:**
+
+<a href="https://www.pcbway.com"> <img src="https://s3-eu-west-1.amazonaws.com/tpd/logos/54695d4a00006400057b939d/0x0.png" alt="PCBWay" width=15%/></a>
